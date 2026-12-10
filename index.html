@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>STUDIO EUL</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/finder.css">
+  <link rel="stylesheet" href="css/journal.css">
+  <link rel="stylesheet" href="css/descent.css">
+  <link rel="stylesheet" href="css/lineup.css">
+
+  <!-- 순서 중요: config → transition → cursor → app(라우터) → panel → 각 화면 (descent = 오리부터 인물 이야기, journal = 예전 층별 챕터 #/floors) -->
+  <script src="data/people.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/transition.js" defer></script>
+  <!-- 커스텀 커서 끔 (다시 켜려면 아래 줄 주석 해제) -->
+  <!-- <script src="js/cursor.js" defer></script> -->
+  <script src="js/app.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/panel.js" defer></script>
+  <script src="js/archive.js" defer></script>
+  <script src="js/journal.js" defer></script>
+  <script src="js/descent.js" defer></script>
+  <script src="js/lineup.js" defer></script>
+  <script src="js/scenes.js" defer></script>
+</head>
+<body data-route="boot">
+
+  <!-- 상단 고정 헤더 -->
+  <header class="site-header">
+    <a class="nav-link nav-left" href="#/" data-go data-studio-name>STUDIO EUL</a>
+    <a class="nav-link nav-center" href="#/archive" data-go>ARCHIVE</a>
+    <button class="nav-link nav-right" type="button" id="infoToggle" aria-expanded="false" aria-controls="infoPanel">INFO</button>
+  </header>
+
+  <!-- 라우트별 화면이 그려지는 곳 -->
+  <main id="app"></main>
+
+  <!-- 상세 페이지 OPEN 패널 -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="side-panel" id="sidePanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="spTitle">
+    <div class="sp-head">
+      <div class="sp-head-row"><span>TESTIMONY</span><span id="spCount"></span></div>
+      <p class="sp-title" id="spTitle"></p>
+      <p class="sp-who" id="spWho"></p>
+    </div>
+    <div class="sp-body" id="spBody"></div>
+    <div class="sp-foot">
+      <div class="sp-actions">
+        <button type="button" class="sp-btn" id="spNext">NEXT ↓</button>
+        <button type="button" class="sp-btn" id="spClose">CLOSE</button>
+      </div>
+      <p class="sp-credit" id="spCredit"></p>
+    </div>
+  </aside>
+
+  <!-- INFO 패널 (상단 30%는 뒤 화면이 비침) -->
+  <div class="info-catcher" id="infoCatcher"></div>
+  <section class="info" id="infoPanel" aria-hidden="true" aria-label="INFO"></section>
+
+  <!-- 공통 전환 레이어 -->
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="door" id="door" aria-hidden="true">
+    <div class="door-half door-half--l"></div>
+    <div class="door-half door-half--r"></div>
+  </div>
+
+  <noscript><p class="boot-msg">이 사이트는 JavaScript가 필요합니다.</p></noscript>
+</body>
+</html>
